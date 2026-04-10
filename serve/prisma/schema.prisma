@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Imovel {
+  id         String   @id @default(uuid())
+  descricao  String
+  dataCompra DateTime
+  endereco   String
+  comodos    Comodo[]
+}
+
+model Comodo {
+  id        String @id @default(uuid())
+  nome      String
+  imovel_id String
+  imovel    Imovel @relation(fields: [imovel_id], references: [id], onDelete: Cascade)
+}
